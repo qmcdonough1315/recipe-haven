@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AddRecipeRouteImport } from './routes/add-recipe'
 import { Route as FamilyProfilesRouteImport } from './routes/family-profiles'
+import { Route as MealPlannerRouteImport } from './routes/meal-planner'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,35 +29,44 @@ const FamilyProfilesRoute = FamilyProfilesRouteImport.update({
   path: '/family-profiles',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MealPlannerRoute = MealPlannerRouteImport.update({
+  id: '/meal-planner',
+  path: '/meal-planner',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/add-recipe': typeof AddRecipeRoute
   '/family-profiles': typeof FamilyProfilesRoute
+  '/meal-planner': typeof MealPlannerRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/add-recipe': typeof AddRecipeRoute
   '/family-profiles': typeof FamilyProfilesRoute
+  '/meal-planner': typeof MealPlannerRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/add-recipe': typeof AddRecipeRoute
   '/family-profiles': typeof FamilyProfilesRoute
+  '/meal-planner': typeof MealPlannerRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/add-recipe' | '/family-profiles'
+  fullPaths: '/' | '/add-recipe' | '/family-profiles' | '/meal-planner'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/add-recipe' | '/family-profiles'
-  id: '__root__' | '/' | '/add-recipe' | '/family-profiles'
+  to: '/' | '/add-recipe' | '/family-profiles' | '/meal-planner'
+  id: '__root__' | '/' | '/add-recipe' | '/family-profiles' | '/meal-planner'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AddRecipeRoute: typeof AddRecipeRoute
   FamilyProfilesRoute: typeof FamilyProfilesRoute
+  MealPlannerRoute: typeof MealPlannerRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -82,6 +92,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FamilyProfilesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/meal-planner': {
+      id: '/meal-planner'
+      path: '/meal-planner'
+      fullPath: '/meal-planner'
+      preLoaderRoute: typeof MealPlannerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -89,6 +106,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AddRecipeRoute: AddRecipeRoute,
   FamilyProfilesRoute: FamilyProfilesRoute,
+  MealPlannerRoute: MealPlannerRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
