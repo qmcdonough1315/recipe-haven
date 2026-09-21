@@ -309,6 +309,14 @@ function RecipeVault() {
         )}
       </main>
 
+      {/* family profiles link */}
+      <Link
+        to="/family-profiles"
+        className="prism fixed bottom-6 left-6 z-20 flex items-center gap-2 rounded-full px-4 py-3 font-display text-xs font-semibold text-brand shadow-lg transition hover:brightness-105"
+      >
+        <span aria-hidden="true">👨‍👩‍👧</span> Family
+      </Link>
+
       {/* floating action button */}
       <Link
         to="/add-recipe"
