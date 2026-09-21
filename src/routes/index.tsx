@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 
 import salmonImg from "@/assets/recipe-salmon.jpg";
@@ -310,9 +310,9 @@ function RecipeVault() {
       </main>
 
       {/* floating action button */}
-      <button
-        type="button"
-        className="prism fixed bottom-6 right-6 z-20 flex items-center gap-2 rounded-full px-5 py-3.5 font-display text-sm font-semibold text-primary-foreground shadow-lg hover:brightness-105"
+      <Link
+        to="/add-recipe"
+        className="prism fixed bottom-6 right-6 z-20 flex items-center gap-2 rounded-full px-5 py-3.5 font-display text-sm font-semibold text-primary-foreground shadow-lg transition hover:brightness-105"
         style={{
           background:
             "linear-gradient(135deg, var(--brand), var(--brand-deep))",
@@ -322,7 +322,7 @@ function RecipeVault() {
           +
         </span>{" "}
         Add Recipe
-      </button>
+      </Link>
     </div>
   );
 }
