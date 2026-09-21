@@ -4,6 +4,11 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@theme {
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
+
 /*
  * Recipe Vault design system.
  * Frosted prismatic glass — teal brand on an ice-white field.
