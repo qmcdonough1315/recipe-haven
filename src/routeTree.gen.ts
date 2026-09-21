@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AddRecipeRouteImport } from './routes/add-recipe'
+import { Route as FamilyProfilesRouteImport } from './routes/family-profiles'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +23,40 @@ const AddRecipeRoute = AddRecipeRouteImport.update({
   path: '/add-recipe',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FamilyProfilesRoute = FamilyProfilesRouteImport.update({
+  id: '/family-profiles',
+  path: '/family-profiles',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/add-recipe': typeof AddRecipeRoute
+  '/family-profiles': typeof FamilyProfilesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/add-recipe': typeof AddRecipeRoute
+  '/family-profiles': typeof FamilyProfilesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/add-recipe': typeof AddRecipeRoute
+  '/family-profiles': typeof FamilyProfilesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/add-recipe'
+  fullPaths: '/' | '/add-recipe' | '/family-profiles'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/add-recipe'
-  id: '__root__' | '/' | '/add-recipe'
+  to: '/' | '/add-recipe' | '/family-profiles'
+  id: '__root__' | '/' | '/add-recipe' | '/family-profiles'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AddRecipeRoute: typeof AddRecipeRoute
+  FamilyProfilesRoute: typeof FamilyProfilesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +75,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AddRecipeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/family-profiles': {
+      id: '/family-profiles'
+      path: '/family-profiles'
+      fullPath: '/family-profiles'
+      preLoaderRoute: typeof FamilyProfilesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AddRecipeRoute: AddRecipeRoute,
+  FamilyProfilesRoute: FamilyProfilesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
